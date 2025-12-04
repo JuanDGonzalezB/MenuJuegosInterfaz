@@ -15,37 +15,32 @@ public class JuegoParejas {
     private JButton button8;  // Carta 7
     private JButton button9;  // Carta 8
 
-    // Variables para la lógica del juego
     private JButton primeraCarta = null;
     private JButton segundaCarta = null;
     private int parejasEncontradas = 0;
     private final int TOTAL_PARES = 4;
 
-    // Valores para las cartas (4 parejas)
     private String[] valores = {"A", "B", "C", "D", "A", "B", "C", "D"};
     private String[] valoresOcultos = new String[8];
 
     public JuegoParejas() {
-        // Configurar botón volver (button1)
         volverAlMenúButton.setText("Volver al Menú");
         volverAlMenúButton.addActionListener(e -> volverAlMenu());
 
-        // Mezclar valores
         mezclarCartas();
 
-        // Configurar los 8 botones como cartas (button2 a button9)
         JButton[] cartas = {button2, button3, button4, button5,
                 button6, button7, button8, button9};
 
         for (int i = 0; i < cartas.length; i++) {
             final int index = i;
-            cartas[i].setText("?");  // Cara oculta
+            cartas[i].setText("?");
             cartas[i].setFont(new Font("Arial", Font.BOLD, 24));
             cartas[i].setBackground(Color.LIGHT_GRAY);
 
             cartas[i].addActionListener(e -> {
                 if (primeraCarta != null && segundaCarta != null) {
-                    return; // Ya hay dos cartas seleccionadas
+                    return;
                 }
 
                 JButton cartaClickeada = (JButton) e.getSource();
@@ -67,13 +62,11 @@ public class JuegoParejas {
     }
 
     private void voltearCarta(JButton carta, int indice) {
-        // Si la carta ya está descubierta o ya hay dos seleccionadas, no hacer nada
         if (!carta.getText().equals("?") ||
                 (primeraCarta != null && segundaCarta != null)) {
             return;
         }
 
-        // Mostrar el valor de la carta
         carta.setText(valoresOcultos[indice]);
         carta.setBackground(Color.WHITE);
 
@@ -87,7 +80,6 @@ public class JuegoParejas {
 
     private void verificarPareja() {
         if (primeraCarta.getText().equals(segundaCarta.getText())) {
-            // ¡Pareja encontrada!
             parejasEncontradas++;
             primeraCarta.setEnabled(false);
             segundaCarta.setEnabled(false);
@@ -103,7 +95,6 @@ public class JuegoParejas {
 
             resetearSeleccion();
         } else {
-            // No son pareja, voltear después de 1 segundo
             Timer timer = new Timer(1000, e -> {
                 primeraCarta.setText("?");
                 segundaCarta.setText("?");

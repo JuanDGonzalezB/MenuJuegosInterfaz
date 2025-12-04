@@ -8,11 +8,19 @@ public class MenuPrincipal {
     private JButton a3AHORCADOButton;
 
     public MenuPrincipal() {
-        // Conectar botón Juego de Parejas
         a1JUEGODEPAREJASButton.addActionListener(e -> {
-            // Crear y mostrar el juego
             JuegoParejas juego = new JuegoParejas();
             juego.mostrarVentana();
+        });
+
+        a2TRESENRAYAButton.addActionListener(e -> {
+            TresEnRayaGUI juego = new TresEnRayaGUI();
+            juego.mostrarVentana();
+        });
+
+        a3AHORCADOButton.addActionListener(e -> {
+            JOptionPane.showMessageDialog(panelPrincipal,
+                    "Juego del Ahorcado\nPróximamente...");
         });
     }
 
