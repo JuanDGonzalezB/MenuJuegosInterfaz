@@ -34,7 +34,6 @@ public class MenuPrincipal {
             menu.mostrarVentana();
         });
     }
-
     public void mostrarVentana() {
         JFrame frame = new JFrame("Menú de Juegos");
         frame.setContentPane(panelPrincipal);
